@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Agendamentos - FoxArena</title>
+
+    <link rel="stylesheet" href="assets/css/paginas/agendamento-admin.css" />
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header class="header">
+      <a href="dashboard-admin.html" class="logo">FoxArena</a>
+
+      <nav class="nav">
+        <a href="dashboard-admin.html">Dashboard</a>
+        <a href="agendamento-admin.html">Agendamentos</a>
+        <a href="dashboard-admin.html">Voltar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card-agendamentos">
+        <h1>Agendamentos</h1>
+
+        <p class="descricao">Consulte os agendamentos e altere o status quando necessário.</p>
+
+        <!-- Filtros -->
+        <div class="filtros-agendamentos">
+          <div class="campo">
+            <label for="filtro-profissional">Profissional</label>
+            <select id="filtro-profissional">
+              <option value="">Todos os profissionais</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="filtro-data">Data</label>
+            <input type="date" id="filtro-data" />
+          </div>
+
+          <div class="campo">
+            <label for="filtro-status">Status</label>
+            <select id="filtro-status">
+              <option value="">Todos os status</option>
+              <option value="AGENDADO">Agendado</option>
+              <option value="CONCLUIDO">Concluído</option>
+              <option value="CANCELADO">Cancelado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="tabela-container">
+          <table id="tabela-agendamentos" hidden>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Serviço</th>
+                <th>Cliente</th>
+                <th>Profissional</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+
+            <tbody id="lista-agendamentos"></tbody>
+          </table>
+
+          <p id="mensagem-agendamentos" class="mensagem-agendamentos" role="status" aria-live="polite">
+            Carregando agendamentos...
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de edição -->
+    <div id="modal-edicao" class="modal" hidden>
+      <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-cabecalho">
+          <h2 id="modal-titulo">Detalhes do agendamento</h2>
+          <button type="button" id="btn-fechar-modal" class="btn-fechar" aria-label="Fechar">
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-detalhes">
+          <p><strong>Data:</strong> <span id="modal-data">-</span></p>
+          <p><strong>Horário:</strong> <span id="modal-horario">-</span></p>
+          <p><strong>Serviço:</strong> <span id="modal-servico">-</span></p>
+          <p><strong>Cliente:</strong> <span id="modal-cliente">-</span></p>
+          <p><strong>Profissional:</strong> <span id="modal-profissional">-</span></p>
+          <p><strong>Valor:</strong> <span id="modal-valor">-</span></p>
+        </div>
+
+        <form id="form-edicao">
+          <input type="hidden" id="id-agendamento" />
+
+          <div class="campo">
+            <label for="status-agendamento">Status</label>
+            <select id="status-agendamento" required>
+              <option value="AGENDADO">Agendado</option>
+              <option value="CONCLUIDO">Concluído</option>
+              <option value="CANCELADO">Cancelado</option>
+            </select>
+          </div>
+
+          <p id="mensagem-modal" class="mensagem-modal" role="status"></p>
+
+          <div class="modal-acoes">
+            <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+            <button type="submit" id="btn-salvar" class="btn-confirm">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <p>© 2026 FoxArena - Sistema de Agendamento</p>
+    </footer>
+
+    <script type="module" src="assets/js/paginas/agendamento-admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Administração de Profissionais</title>
+    <link rel="stylesheet" href="assets/css/paginas/profissionais.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <a href="dashboard-admin.html" class="logo">FoxArena</a>
+
+      <nav class="nav">
+        <a href="dashboard-admin.html">Dashboard</a>
+        <a href="perfil-usuario.html">Meu Perfil</a>
+        <a href="agendamento-admin.html">Agendamentos</a>
+        <a href="especialidade.html">Especialidades</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="servicos.html">Serviços</a>
+        <a id="btn-sair">Sair</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Cadastro de profissional -->
+      <section class="card-cadastro">
+        <h1>Cadastro de Profissional</h1>
+
+        <form id="form-cadastro" class="form-cadastro">
+          <div class="campo">
+            <label for="usuario">Usuário</label>
+
+            <select id="usuario" required>
+              <option value="">Selecione o usuário</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span class="label-especialidades">Especialidades</span>
+
+            <div
+              id="especialidades-container"
+              aria-label="Selecione uma ou mais especialidades"
+            ></div>
+          </div>
+
+          <div class="campo">
+            <label for="status">Status</label>
+
+            <select id="status" required>
+              <option value="ATIVO">Ativo</option>
+              <option value="INATIVO">Inativo</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-confirm">Cadastrar</button>
+        </form>
+      </section>
+
+      <!-- Lista de profissionais -->
+      <section class="card-profissionais">
+        <h1>Profissionais Cadastrados</h1>
+
+        <div class="tabela-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Especialidades</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabela-profissionais"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de edição -->
+    <div
+      id="modal-edicao"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-edicao"
+    >
+      <div class="modal-conteudo">
+        <h2 id="titulo-edicao">Editar Profissional</h2>
+
+        <form id="form-edicao">
+          <input type="hidden" id="editar-id" />
+
+          <div class="campo">
+            <label for="editar-usuario">Usuário</label>
+
+            <select id="editar-usuario" required>
+              <option value="">Selecione o usuário</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span class="label-especialidades">Especialidades</span>
+
+            <div
+              id="editar-especialidades-container"
+              aria-label="Selecione uma ou mais especialidades"
+            ></div>
+          </div>
+
+          <div class="campo">
+            <label for="editar-status">Status</label>
+
+            <select id="editar-status" required>
+              <option value="ATIVO">Ativo</option>
+              <option value="INATIVO">Inativo</option>
+            </select>
+          </div>
+
+          <div class="modal-acoes">
+            <button type="submit" class="btn-confirm">Salvar</button>
+
+            <button type="button" class="btn-cancelar" id="btn-cancelar">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 FoxArena - Sistema de Agendamento</p>
+    </footer>
+
+    <script type="module" src="./assets/js/paginas/profissionais.js"></script>
+    <script type="module" src="assets/js/componentes/logout.js"></script>
+  </body>
+</html>

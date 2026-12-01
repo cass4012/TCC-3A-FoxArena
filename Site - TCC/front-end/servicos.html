@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Gerenciar Serviços - FoxArena</title>
+    <link rel="stylesheet" href="assets/css/paginas/servicos.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="dashboard-admin.html" class="logo">FoxArena</a>
+
+      <nav class="nav">
+        <a href="dashboard-admin.html">Dashboard</a>
+        <a href="perfil-usuario.html">Meu Perfil</a>
+        <a href="agendamentos-admin.html">Agendamentos</a>
+        <a href="especialidade.html">Especialidades</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="servicos.html">Serviços</a>
+        <a id="btn-sair">Sair</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Lado Esquerdo: Formulário -->
+      <section class="card-cadastro">
+        <h1 id="titulo-form">Cadastro de Serviço</h1>
+
+        <form id="form-servico">
+          <input type="hidden" id="servico-id" value="" />
+
+          <div class="campo">
+            <label for="nome">Nome do Serviço</label>
+            <input
+              type="text"
+              id="nome"
+              placeholder="Ex: Aluguel de Quadra Society"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo</label>
+            <input
+              type="text"
+              id="tipo"
+              placeholder="Ex: Quadra, Campo, Salão"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="capacidade">Capacidade (Pessoas)</label>
+            <input type="number" id="capacidade" placeholder="Ex: 12" min="1" />
+          </div>
+
+          <div class="campo">
+            <label for="valor_hora">Valor por Hora (R$)</label>
+            <input
+              type="number"
+              id="valor_hora"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="ATIVO" selected>Ativo</option>
+              <option value="INATIVO">Inativo</option>
+            </select>
+          </div>
+
+          <div class="botoes-form">
+            <button type="submit" id="btn-salvar" class="btn-confirm">
+              Cadastrar Serviço
+            </button>
+            <button
+              type="button"
+              id="btn-cancelar"
+              class="btn-cancelar"
+              style="display: none"
+            >
+              Cancelar Edição
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lado Direito: Listagem -->
+      <section class="card-lista">
+        <h2>Serviços Cadastrados</h2>
+
+        <div class="tabela-wrapper">
+          <table class="tabela-servicos">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Capacidade</th>
+                <th>Valor/Hora</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-servicos">
+              <tr>
+                <td colspan="6" class="mensagem-tabela">
+                  Carregando serviços...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 FoxArena - Sistema de Agendamento</p>
+    </footer>
+
+    <script type="module" src="./assets/js/paginas/servicos.js"></script>
+    <script type="module" src="assets/js/componentes/logout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pagamento - FoxArena</title>
+
+    <link rel="stylesheet" href="assets/css/paginas/pagamento.css" />
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header class="header">
+      <a href="index.html" class="logo">FoxArena</a>
+
+      <nav class="nav">
+        <a href="index.html">Página Inicial</a>
+        <a href="perfil-usuario.html">Meu Perfil</a>
+        <a href="agendamento.html">Agendar Serviço</a>
+        <a href="agendamento-usuario.html">Meus Agendamentos</a>
+        <a href="index.html">Voltar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card-pagamento">
+        <h1>Pagamento</h1>
+
+        <p id="mensagem-pagamento" class="mensagem" role="status" aria-live="polite">
+          Carregando dados do agendamento...
+        </p>
+
+        <div id="conteudo-pagamento" hidden>
+          <!-- Resumo -->
+          <div class="resumo-agendamento">
+            <p><strong>Serviço:</strong> <span id="resumo-servico">-</span></p>
+            <p><strong>Profissional:</strong> <span id="resumo-profissional">-</span></p>
+            <p><strong>Data:</strong> <span id="resumo-data">-</span></p>
+            <p><strong>Horário:</strong> <span id="resumo-horario">-</span></p>
+            <p class="linha-total">
+              <strong>Valor a pagar:</strong> <span id="resumo-valor">-</span>
+            </p>
+          </div>
+
+          <!-- Forma de pagamento -->
+          <form id="form-pagamento">
+            <fieldset class="formas-pagamento">
+              <legend>Forma de pagamento</legend>
+
+              <label class="opcao-pagamento">
+                <input type="radio" name="forma_pagamento" value="PIX" required />
+                <span>PIX</span>
+              </label>
+
+              <label class="opcao-pagamento">
+                <input type="radio" name="forma_pagamento" value="CARTAO" required />
+                <span>Cartão</span>
+              </label>
+            </fieldset>
+
+            <button type="submit" id="btn-pagar" class="btn-confirm">Confirmar pagamento</button>
+          </form>
+
+          <!-- Pagamento já realizado -->
+          <div id="pagamento-concluido" class="pagamento-concluido" hidden>
+            <p class="titulo-sucesso">Pagamento confirmado!</p>
+            <p id="texto-forma">-</p>
+            <a href="agendamento-usuario.html" class="btn-link">Ver meus agendamentos</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <p>© 2026 FoxArena - Sistema de Agendamento</p>
+    </footer>
+
+    <script type="module" src="assets/js/paginas/pagamento.js"></script>
+  </body>
+</html>

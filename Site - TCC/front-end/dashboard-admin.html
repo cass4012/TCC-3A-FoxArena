@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard - FoxArena</title>
+
+    <link rel="stylesheet" href="assets/css/paginas/dashboard-admin.css" />
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header class="header">
+      <a href="dashboard-admin.html" class="logo">FoxArena</a>
+
+      <nav class="nav">
+        <a href="dashboard-admin.html">Dashboard</a>
+        <a href="perfil-usuario.html">Meu Perfil</a>
+        <a href="agendamento-admin.html">Agendamentos</a>
+        <a href="especialidade.html">Especialidades</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="pagamento-admin.html">Pagamentos</a>
+        <a id="btn-sair">Sair</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="titulo-dashboard">Dashboard</h1>
+
+      <p id="mensagem-dashboard" class="mensagem-dashboard" role="status" aria-live="polite">
+        Carregando dados do dashboard...
+      </p>
+
+      <div id="conteudo-dashboard" hidden>
+        <!-- Próximos agendamentos de hoje -->
+        <section class="card-dashboard">
+          <h2>Próximos agendamentos de hoje</h2>
+
+          <p id="mensagem-proximos" class="mensagem-secao">Nenhum agendamento para hoje.</p>
+
+          <div class="tabela-container">
+            <table id="tabela-proximos" hidden>
+              <thead>
+                <tr>
+                  <th>Horário</th>
+                  <th>Cliente</th>
+                  <th>Serviço</th>
+                  <th>Profissional</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-proximos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Faturamento -->
+        <section class="card-dashboard">
+          <h2>Faturamento</h2>
+
+          <div class="grid-indicadores">
+            <div class="indicador">
+              <span class="indicador-valor" id="faturamento-hoje">-</span>
+              <span class="indicador-label">Hoje</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="faturamento-semana">-</span>
+              <span class="indicador-label">Esta semana</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="faturamento-mes">-</span>
+              <span class="indicador-label">Este mês</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="faturamento-total">-</span>
+              <span class="indicador-label">Total histórico</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Agendamentos -->
+        <section class="card-dashboard">
+          <h2>Agendamentos</h2>
+
+          <div class="grid-indicadores">
+            <div class="indicador">
+              <span class="indicador-valor" id="agendamentos-total">-</span>
+              <span class="indicador-label">Total geral</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="agendamentos-hoje">-</span>
+              <span class="indicador-label">Hoje</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="agendamentos-semana">-</span>
+              <span class="indicador-label">Esta semana</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="agendamentos-mes">-</span>
+              <span class="indicador-label">Este mês</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="agendamentos-cancelamento">-</span>
+              <span class="indicador-label">Taxa de cancelamento</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clientes e profissionais -->
+        <section class="card-dashboard">
+          <h2>Clientes e profissionais</h2>
+
+          <div class="grid-indicadores">
+            <div class="indicador">
+              <span class="indicador-valor" id="clientes-total">-</span>
+              <span class="indicador-label">Clientes cadastrados</span>
+            </div>
+
+            <div class="indicador">
+              <span class="indicador-valor" id="profissionais-total">-</span>
+              <span class="indicador-label">Profissionais ativos</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gráficos -->
+        <section class="card-dashboard">
+          <h2>Agendamentos por status</h2>
+
+          <div class="grafico-container">
+            <canvas id="grafico-status" aria-label="Gráfico de agendamentos por status"></canvas>
+          </div>
+        </section>
+
+        <section class="card-dashboard">
+          <h2>Agendamentos por dia da semana</h2>
+
+          <div class="grafico-container">
+            <canvas id="grafico-dia-semana" aria-label="Gráfico por dia da semana"></canvas>
+          </div>
+        </section>
+
+        <!-- Ranking de serviços -->
+        <section class="card-dashboard">
+          <h2>Serviços mais realizados</h2>
+
+          <p id="mensagem-ranking-servicos" class="mensagem-secao">
+            Nenhum serviço concluído ainda.
+          </p>
+
+          <div class="tabela-container">
+            <table id="tabela-ranking-servicos" hidden>
+              <thead>
+                <tr>
+                  <th>Serviço</th>
+                  <th>Atendimentos</th>
+                  <th>Faturamento</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-ranking-servicos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Ranking de profissionais -->
+        <section class="card-dashboard">
+          <h2>Profissionais com mais atendimentos</h2>
+
+          <p id="mensagem-ranking-profissionais" class="mensagem-secao">
+            Nenhum atendimento concluído ainda.
+          </p>
+
+          <div class="tabela-container">
+            <table id="tabela-ranking-profissionais" hidden>
+              <thead>
+                <tr>
+                  <th>Profissional</th>
+                  <th>Atendimentos</th>
+                  <th>Serviço mais realizado</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-ranking-profissionais"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <p>© 2026 FoxArena - Sistema de Agendamento</p>
+    </footer>
+
+    <!-- Chart.js precisa carregar antes do script da página -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script type="module" src="assets/js/paginas/dashboard-admin.js"></script>
+  </body>
+</html>
